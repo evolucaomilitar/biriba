@@ -265,7 +265,7 @@
             </span>
             <span class="inline-flex items-baseline gap-1 flex-shrink-0 whitespace-nowrap text-[#f0c20a] drop-shadow-[0_2px_12px_rgba(240,194,10,0.5)] select-none">
               <span class="text-xs sm:text-sm font-bold opacity-85 font-mono">R$</span>
-              <span class="text-xl sm:text-2xl font-black font-mono tracking-tight leading-none">10,00</span>
+              <span class="text-xl sm:text-2xl font-black font-mono tracking-tight leading-none">12,50</span>
             </span>
           </div>
 
@@ -335,7 +335,7 @@
             </span>
             <span class="inline-flex items-baseline gap-1 flex-shrink-0 whitespace-nowrap text-[#f0c20a] drop-shadow-[0_2px_12px_rgba(240,194,10,0.5)] select-none">
               <span class="text-xs sm:text-sm font-bold opacity-85 font-mono">R$</span>
-              <span class="text-xl sm:text-2xl font-black font-mono tracking-tight leading-none">10,00</span>
+              <span class="text-xl sm:text-2xl font-black font-mono tracking-tight leading-none">12,50</span>
             </span>
           </div>
 
@@ -518,7 +518,7 @@
                 </div>
                 <div class="text-xs font-bold text-[#f0c20a] font-mono flex items-baseline gap-1 mt-0.5 whitespace-nowrap">
                   <span class="text-[10px] opacity-85">R$</span>
-                  <span class="text-sm font-black text-[#f0c20a]">10,00</span>
+                  <span class="text-sm font-black text-[#f0c20a]">12,50</span>
                   <span class="text-[10px] text-gray-400 font-normal ml-0.5">cada</span>
                 </div>
               </div>
@@ -541,7 +541,7 @@
                 </div>
                 <div class="text-xs font-bold text-[#f0c20a] font-mono flex items-baseline gap-1 mt-0.5 whitespace-nowrap">
                   <span class="text-[10px] opacity-85">R$</span>
-                  <span class="text-sm font-black text-[#f0c20a]">10,00</span>
+                  <span class="text-sm font-black text-[#f0c20a]">12,50</span>
                   <span class="text-[10px] text-gray-400 font-normal ml-0.5">cada</span>
                 </div>
               </div>
@@ -1861,7 +1861,7 @@
       document.getElementById('metricEmProducao').textContent = countEmProducao;
       document.getElementById('metricProntos').textContent = countProntos;
       document.getElementById('metricEntregues').textContent = countEntregues;
-      document.getElementById('metricTotalFaturado').textContent = `R$ ${totalFaturamento},00`;
+      document.getElementById('metricTotalFaturado').textContent = `R$ ${totalFaturamento.toFixed(2).replace('.', ',')}`;
 
       document.getElementById('countFilterTodos').textContent = orders.length;
       document.getElementById('countFilterAFazer').textContent = countAFazer;
@@ -2013,7 +2013,7 @@
               <div class="flex flex-col justify-between sm:items-end border-t sm:border-t-0 sm:border-l border-[#202c22] pt-2 sm:pt-0 sm:pl-3">
                 <span class="text-[9px] text-gray-400 uppercase font-mono">Total a Cobrar:</span>
                 <div class="text-base font-extrabold text-[#86efac] font-mono">
-                  R$ ${order.valorTotal || 0},00 <span class="text-[10px] text-gray-400 font-normal">(${order.totalQtd || 0} un)</span>
+                  R$ ${(order.valorTotal || 0).toFixed(2).replace('.', ',')} <span class="text-[10px] text-gray-400 font-normal">(${order.totalQtd || 0} un)</span>
                 </div>
               </div>
             </div>
@@ -2098,7 +2098,7 @@ Passando para dar uma ótima notícia: o seu pedido do Colégio Militar esta  PR
  Itens Confeccionados:
 ${listaItens}
 
- Valor Total: R$ ${order.valorTotal || 0},00
+ Valor Total: R$ ${(order.valorTotal || 0).toFixed(2).replace('.', ',')}
 
  Local de Retirada: Evolução Militar Rua: Dr. Cruz Machado 159
  Dúvidas: (42) 99953-8715
@@ -2169,7 +2169,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
           </ul>
           <hr/>
           <p><strong>TOTAL DE ITENS:</strong> ${order.totalQtd || 0} un</p>
-          <p><strong>VALOR TOTAL:</strong> R$ ${order.valorTotal || 0},00</p>
+          <p><strong>VALOR TOTAL:</strong> R$ ${(order.valorTotal || 0).toFixed(2).replace('.', ',')}</p>
           <hr/>
           <div class="rodape">
             Bordador Responsável: ______________________<br>
@@ -2739,10 +2739,10 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
         turnoTipo = matchTur[2].toUpperCase().includes('TARDE') ? 'TARDE' : 'MANHA';
       }
 
-      let valorTotal = payloadFromLink ? payloadFromLink.valorTotal : ((qAgasalho * 20) + (qFarda * 20) + (qDivisa * 10) + (qTurno * 10));
-      const matchVal = texto.match(/Valor total:\s*R\$\s*(\d+)/i);
-      if (matchVal && parseInt(matchVal[1]) > 0) {
-        valorTotal = parseInt(matchVal[1]);
+      let valorTotal = payloadFromLink ? payloadFromLink.valorTotal : ((qAgasalho * 20) + (qFarda * 20) + (qDivisa * 12.5) + (qTurno * 12.5));
+      const matchVal = texto.match(/Valor total:\s*R\$\s*([\d.]+(?:,\d{2})?)/i);
+      if (matchVal && parseFloat(matchVal[1].replace(/\./g, '').replace(',', '.')) > 0) {
+        valorTotal = parseFloat(matchVal[1].replace(/\./g, '').replace(',', '.'));
       }
 
       const totalQtd = qAgasalho + qFarda + qDivisa + qTurno;
@@ -2863,7 +2863,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
       const clienteNome = inputClienteNome.value.trim() || 'Cliente';
       const clienteTelefone = inputClienteTelefone.value.trim();
 
-      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 10) + (qtyTurno * 10);
+      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 12.5) + (qtyTurno * 12.5);
       const serieDesc = serieLabels[currentSerie] || `${currentSerie}º Ano`;
 
       // 1. Gravar pedido no setor de produção local
@@ -2917,10 +2917,10 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
     }
 
     function abrirModalPix() {
-      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 10) + (qtyTurno * 10);
+      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 12.5) + (qtyTurno * 12.5);
       const valEl = document.getElementById('pixModalValor');
       if (valEl) {
-        valEl.textContent = valorTotal > 0 ? `Valor Atual dos Itens: R$ ${valorTotal},00` : `Chave Celular: (42) 99953-8715`;
+        valEl.textContent = valorTotal > 0 ? `Valor Atual dos Itens: R$ ${valorTotal.toFixed(2).replace('.', ',')}` : `Chave Celular: (42) 99953-8715`;
       }
       document.getElementById('modalPix').classList.remove('hidden');
     }
@@ -2932,7 +2932,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
     function abrirModalSucessoPedido(pedido) {
       document.getElementById('sucessoPedidoNumero').textContent = pedido.id;
       document.getElementById('sucessoPedidoAluno').textContent = pedido.alunoNome;
-      document.getElementById('sucessoPedidoValor').textContent = `R$ ${pedido.valorTotal},00`;
+      document.getElementById('sucessoPedidoValor').textContent = `R$ ${pedido.valorTotal.toFixed(2).replace('.', ',')}`;
 
       let itensHtml = '';
       if (pedido.qtyAgasalho > 0) {
@@ -2942,11 +2942,11 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
         itensHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#f0c20a]"></span><strong>${pedido.qtyFarda}x</strong> Biriba Farda (Cinza/Amarelo) - R$ ${pedido.qtyFarda * 20},00</div>`;
       }
       if (pedido.qtyDivisa > 0) {
-        itensHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><strong>${pedido.qtyDivisa}x</strong> Divisa Série Nº ${pedido.serie} - R$ ${pedido.qtyDivisa * 10},00</div>`;
+        itensHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span><strong>${pedido.qtyDivisa}x</strong> Divisa Série Nº ${pedido.serie} - R$ ${(pedido.qtyDivisa * 12.5).toFixed(2).replace('.', ',')}</div>`;
       }
       if (pedido.qtyTurno > 0) {
         const corTurno = pedido.turno === 'TARDE' ? 'bg-[#dc2626]' : 'bg-[#132c8c]';
-        itensHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${corTurno}"></span><strong>${pedido.qtyTurno}x</strong> Divisa Turno ${pedido.turno} - R$ ${pedido.qtyTurno * 10},00</div>`;
+        itensHtml += `<div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${corTurno}"></span><strong>${pedido.qtyTurno}x</strong> Divisa Turno ${pedido.turno} - R$ ${(pedido.qtyTurno * 12.5).toFixed(2).replace('.', ',')}</div>`;
       }
       document.getElementById('sucessoPedidoItens').innerHTML = itensHtml || '<div>1x Kit de Bordados CPM</div>';
 
@@ -3080,7 +3080,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
       document.getElementById('repTotalFeitas').textContent = `${totalPecasFeitas} un`;
       document.getElementById('repDescFeitas').textContent = `${feitos.length} pedidos confeccionados`;
 
-      document.getElementById('repFaturamento').textContent = `R$ ${faturamentoFeitos},00`;
+      document.getElementById('repFaturamento').textContent = `R$ ${faturamentoFeitos.toFixed(2).replace('.', ',')}`;
       document.getElementById('repTotalGeralItens').textContent = `${totalGeralPecas} peças movimentadas no período`;
 
       document.getElementById('repBadgeCountPendentes').textContent = `${totalPecasParaBordar} peças`;
@@ -3164,7 +3164,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
             </div>
             <div class="text-right">
               <span class="text-[10px] font-bold text-lime-300 bg-lime-950/80 px-1.5 py-0.5 rounded border border-lime-800">${o.status === 'entregue' ? '✔️ Entregue' : '🟢 Pronto'}</span>
-              <div class="text-[10px] text-white font-mono mt-0.5">R$ ${o.valorTotal || 0},00</div>
+              <div class="text-[10px] text-white font-mono mt-0.5">R$ ${(o.valorTotal || 0).toFixed(2).replace('.', ',')}</div>
             </div>
           </div>
         `).join('');
@@ -3237,7 +3237,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
               </td>
               <td>
                 <div>Faturamento Concluído</div>
-                <div class="kpi-num" style="color: #0f172a;">R$ ${faturamento},00</div>
+                <div class="kpi-num" style="color: #0f172a;">R$ ${faturamento.toFixed(2).replace('.', ',')}</div>
                 <small>Bordados finalizados</small>
               </td>
             </tr>
@@ -3298,7 +3298,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
                   <td><strong>${o.alunoNome || '-'}</strong></td>
                   <td>${o.clienteNome || '-'} (${o.clienteTelefone || '-'})</td>
                   <td>${o.totalQtd || 0} un</td>
-                  <td>R$ ${o.valorTotal || 0},00</td>
+                  <td>R$ ${(o.valorTotal || 0).toFixed(2).replace('.', ',')}</td>
                   <td>${o.status === 'entregue' ? 'ENTREGUE' : 'PRONTO'}</td>
                 </tr>
               `).join('') : '<tr><td colspan="6" style="text-align:center;">Nenhum pedido concluído no período</td></tr>'}
@@ -3343,7 +3343,7 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
 • Biribas Farda Feitas: ${fFa} un
 • Divisas Série: ${fDi} un
 • Divisas Turno: ${fTu} un
-💰 Faturamento Feito: R$ ${faturamento},00`;
+💰 Faturamento Feito: R$ ${faturamento.toFixed(2).replace('.', ',')}`;
 
       navigator.clipboard.writeText(texto).then(() => {
         showToast("Resumo copiado para a área de transferência!", "success");
@@ -3584,16 +3584,16 @@ Aguardamos você para a retirada! Muito obrigado pela preferência.`;
 
       // 3. Totais e Fechamento
       const totalQtd = qtyAgasalho + qtyFarda + qtyDivisa + qtyTurno;
-      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 10) + (qtyTurno * 10);
+      const valorTotal = (qtyAgasalho * 20) + (qtyFarda * 20) + (qtyDivisa * 12.5) + (qtyTurno * 12.5);
 
       totalItems.textContent = `${totalQtd} item${totalQtd === 1 ? '' : 's'}`;
-      totalPreco.textContent = `R$ ${valorTotal},00`;
+      totalPreco.textContent = `R$ ${valorTotal.toFixed(2).replace('.', ',')}`;
 
       if (totalQtd === 0) {
         btnText.textContent = `ESCOLHA A QUANTIDADE DOS ITENS ACIMA (+)`;
         btnWhatsApp.className = "w-full py-4 px-4 bg-[#1c261e] text-gray-400 border border-[#2a382c] font-extrabold text-sm sm:text-base rounded-xl shadow-xl transition-all flex items-center justify-center gap-2 text-center cursor-pointer opacity-75";
       } else {
-        btnText.textContent = `FINALIZAR PEDIDO (${totalQtd} ITEM${totalQtd > 1 ? 'S' : ''} - R$ ${valorTotal},00)`;
+        btnText.textContent = `FINALIZAR PEDIDO (${totalQtd} ITEM${totalQtd > 1 ? 'S' : ''} - R$ ${valorTotal.toFixed(2).replace('.', ',')})`;
         btnWhatsApp.className = "w-full py-4 px-4 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-[#052e16] font-black text-sm sm:text-base rounded-xl shadow-xl hover:shadow-green-900/40 transition-all flex items-center justify-center gap-2 text-center cursor-pointer";
       }
     }
